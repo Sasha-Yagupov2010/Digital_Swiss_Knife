@@ -426,3 +426,5 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+Digital_Swiss_Knife.vcxproj
+Digital_Swiss_Knife.vcxproj.filters
