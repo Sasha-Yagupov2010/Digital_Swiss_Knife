@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdlib>
 #include "modules/Menu.h"
 
 using namespace std;
@@ -15,7 +16,7 @@ int main() {
 
 	while (menu.isLogicRun()) {
 		menu.processLogic();
-		menu.stopLogic();
+		//menu.stopLogic();
 	}
 	return 0;
 }
