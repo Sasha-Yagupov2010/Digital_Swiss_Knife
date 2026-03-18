@@ -12,6 +12,7 @@ protected:
 	vector<string> input_commands = {
 		"менеджер буфера", 
 		"менеджер автосохранения", 
+		"менеджер распределения файлов",
 		"менеджер передачи файлов",
 		"менеджер сниппетов"
 	};
@@ -19,6 +20,7 @@ protected:
 
 public:
 	bool isLogicRun() { return run_flag; }
+	string getUserCommand();
 
 	void startMenu() { run_flag = true;}
 	void stopLogic() { run_flag = false; }
@@ -28,10 +30,11 @@ public:
 	void runBackupMenager();
 	void runTransferMenager();
 	void runSnippetMenager();
+	void runResaveMenager();
 
 	void drawCommandList();
 	void runCommand(string);
-	string getUserCommand();
+	void autoUpdate();
 
 };
 

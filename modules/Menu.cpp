@@ -26,11 +26,11 @@ void Menu::runCommand(string command) {
 	auto it = find(input_commands.begin(), input_commands.end(), command);
 
 	if (it != input_commands.end()) {
-		if (command == "");
-		else if (command == "");
-		else if (command == "");
-		else if (command == "");
-		else if (command == "");
+		if (command == "1") runBuferMenager();
+		else if (command == "2") runBackupMenager();
+		else if (command == "3") runResaveMenager();
+		else if (command == "4") runTransferMenager;
+		else if (command == "5") runSnippetMenager();
 		else;
 	}
 	else if (command == "â") stopLogic();
@@ -39,3 +39,5 @@ void Menu::runCommand(string command) {
 	}
 
 }
+
+
