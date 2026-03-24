@@ -1,24 +1,33 @@
 #include <iostream>
+#include <string>
 #include <cstdlib>
-#include "modules/Menu.h"
-#include "modules/Sys.h"
+
 using namespace std;
 
-Menu menu;
-Sys sys;
-
-int main() {
+int main(int argc, char* argv[]) {
 	setlocale(LC_ALL, "Russian"); 
 	system("chcp 1251"); 
 
-	cout << "настройка запуска..."<<endl;
-
-	menu.startMenu();
-
-	while (menu.isLogicRun()) {
-		menu.processLogic();
-		sys.clearScreen();
-		//menu.stopLogic();
+	if (argc < 2) {
+		cout << "Использование: mydsw <команда> [параметры] " << endl;
+		return 1;
 	}
+
+	string command = argv[1];
+
+
+	if (command == "resave") {
+		cout << "сортируем по папкам все файлы с разрешением" << endl;
+
+	}
+	else if (command == "info") {
+		cout << "resave - сортирует по папкам все файлы с разрешением" << endl;
+		cout << "info - информация о коммандах" << endl;
+	}
+	else {
+		cout << "нет комманды, используйте info для просмотра списка доступных комманд" << endl;
+	}
+	
+
 	return 0;
 }
