@@ -4,6 +4,9 @@
 #include <iostream>
 #include <vector>
 
+#include "Resaver.h"
+
+
 using namespace std;
 
 class Menu {
@@ -16,6 +19,7 @@ protected:
 		"менеджер передачи файлов",
 		"менеджер сниппетов"
 	};
+	Resaver myresaver;
 
 
 public:

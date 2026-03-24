@@ -23,21 +23,25 @@ string Menu::getUserCommand() {
 }
 
 void Menu::runCommand(string command) {
-	auto it = find(input_commands.begin(), input_commands.end(), command);
-
-	if (it != input_commands.end()) {
-		if (command == "1") runBuferMenager();
-		else if (command == "2") runBackupMenager();
-		else if (command == "3") runResaveMenager();
-		else if (command == "4") runTransferMenager;
-		else if (command == "5") runSnippetMenager();
-		else;
-	}
-	else if (command == "в") stopLogic();
-	else {
-		cout << "ошибка ввода" << endl;
-	}
+	if (command == "1") { runBuferMenager(); }
+	else if (command == "2") { runBackupMenager(); }
+	else if (command == "3") { runResaveMenager(); }
+	else if (command == "4") { runTransferMenager(); }
+	else if (command == "5") { runSnippetMenager(); }
+	else if (command == "в") { stopLogic(); }
+	else {cout << "ошибка ввода" << endl;}
 
 }
 
 
+void Menu::runResaveMenager() {
+	myresaver.processLogic();
+}
+
+void Menu::runBuferMenager() {}
+
+void Menu::runBackupMenager() {}
+
+void Menu::runTransferMenager() {}
+
+void Menu::runSnippetMenager() {}
