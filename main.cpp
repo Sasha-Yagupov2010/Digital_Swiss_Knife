@@ -4,10 +4,9 @@
 #include <windows.h>
 using namespace std;
 
-bool createFolder(const string& path, const string& foldername) {
-	string fullpath = path + "/" + foldername;
-	return CreateDirectoryA(fullpath.c_str(), NULL) || GetLastError() == ERROR_ALREADY_EXISTS;
-}
+#include "filelogic.h"
+Filelogic filelogic;
+
 
 void resave(int argc, char* argv[]) {
 	if (argc == 6) {
@@ -20,7 +19,7 @@ void resave(int argc, char* argv[]) {
 			cout << "Формат: " << format << endl;
 			cout << "Папка с вашими файлами: " << foldername << endl;
 
-			createFolder(path, foldername);
+			filelogic.createFolder(path, foldername);
 		}
 		else {
 			cout << "Некорректный параметр после -f" << endl;
