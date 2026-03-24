@@ -2,11 +2,17 @@
 #include <string>
 #include <cstdlib>
 #include <windows.h>
+#include <vector>
 using namespace std;
 
 #include "filelogic.h"
 Filelogic filelogic;
 
+void print_vector( const vector<string> vec) {
+	for (string s : vec) {
+		cout << s << endl;
+	}
+}
 
 void resave(int argc, char* argv[]) {
 	if (argc == 6) {
@@ -20,6 +26,11 @@ void resave(int argc, char* argv[]) {
 			cout << "Папка с вашими файлами: " << foldername << endl;
 
 			filelogic.createFolder(path, foldername);
+			vector <string> vec = filelogic.getFilesInFolder(path);
+			print_vector(vec);
+
+			filelogic.rebase_to(path, foldername, format);
+
 		}
 		else {
 			cout << "Некорректный параметр после -f" << endl;
