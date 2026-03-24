@@ -45,7 +45,7 @@ int main(int argc, char* argv[]) {
 	system("chcp 1251"); 
 
 	if (argc < 2) {
-		cout << "Использование: mydsw <команда> [параметры] " << endl;
+		cout << "Использование: digitalsk <команда> [параметры] " << endl;
 		return 1;
 	}
 
